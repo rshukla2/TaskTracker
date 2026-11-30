@@ -334,7 +334,7 @@ export function TaskDetailView({
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 space-y-6">
+      <main className="mx-auto max-w-3xl px-4 py-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 space-y-6">
         <section className={`rounded-2xl border p-4 sm:p-5 space-y-4 ${bannerClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 tabular-nums">
             <span>

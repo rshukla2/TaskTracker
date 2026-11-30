@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Download, ExternalLink, Upload } from 'lucide-react';
+import { Download, ExternalLink, Upload } from 'lucide-react';
 import { ModalSheet } from '../components/ModalSheet';
 import { StatusEditor } from '../components/StatusEditor';
 import { todayLocal } from '../core/dates';
@@ -13,11 +13,7 @@ import appIcon from '../assets/task-tracker-icon.png';
 import { loadConfig } from '../core/syncConfig';
 import { testConnection } from '../core/syncClient';
 
-interface SettingsViewProps {
-  onBack: () => void;
-}
-
-export function SettingsView({ onBack }: SettingsViewProps) {
+export function SettingsView() {
   const {
     settings,
     workCycles,
@@ -142,23 +138,12 @@ export function SettingsView({ onBack }: SettingsViewProps) {
   return (
     <div className="min-h-dvh bg-white text-slate-900">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
-          <button
-            type="button"
-            onClick={onBack}
-            className="-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Home</span>
-          </button>
-
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
           <span className="text-sm font-semibold text-slate-900 sm:text-base">Settings</span>
-
-          <div className="w-16" aria-hidden="true" />
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 space-y-8">
+      <main className="mx-auto max-w-4xl px-4 py-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 space-y-8">
         <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-4">
           <div>
             <h1 className="text-lg font-semibold text-slate-900">

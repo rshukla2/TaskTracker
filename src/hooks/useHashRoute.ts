@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type AppRoute =
   | { view: 'home' }
+  | { view: 'due' }
   | { view: 'settings' }
   | { view: 'cycle'; cycleId: string }
   | { view: 'cycle-settings'; cycleId: string }
@@ -14,6 +15,9 @@ function parseHash(hash: string): AppRoute {
 
   if (parts.length === 0) {
     return { view: 'home' };
+  }
+  if (parts[0] === 'due') {
+    return { view: 'due' };
   }
   if (parts[0] === 'settings') {
     return { view: 'settings' };
@@ -39,6 +43,8 @@ export function buildHash(route: AppRoute): string {
   switch (route.view) {
     case 'home':
       return '#/';
+    case 'due':
+      return '#/due';
     case 'settings':
       return '#/settings';
     case 'cycle':

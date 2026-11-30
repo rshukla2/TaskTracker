@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { Plus, Settings, Smartphone } from 'lucide-react';
+import { Plus, Smartphone } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { NewWorkCycleModal } from '../components/NewWorkCycleModal';
 import { WorkCycleCard } from '../components/WorkCycleCard';
@@ -10,10 +10,9 @@ import { useWorkspace } from '../state/WorkspaceContext';
 interface HomeViewProps {
   today: LocalDateString;
   onOpenCycle: (cycleId: string) => void;
-  onOpenSettings: () => void;
 }
 
-export function HomeView({ today, onOpenCycle, onOpenSettings }: HomeViewProps) {
+export function HomeView({ today, onOpenCycle }: HomeViewProps) {
   const { workCycles, sprints, tasks } = useWorkspace();
   const [newCycleOpen, setNewCycleOpen] = useState(false);
 
@@ -101,14 +100,6 @@ export function HomeView({ today, onOpenCycle, onOpenSettings }: HomeViewProps) 
             )}
             <button
               type="button"
-              onClick={onOpenSettings}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0"
-            >
-              <Settings className="h-4 w-4" />
-              <span>Settings</span>
-            </button>
-            <button
-              type="button"
               onClick={() => setNewCycleOpen(true)}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-sm font-semibold text-white hover:bg-slate-800 whitespace-nowrap shrink-0 sm:px-4"
             >
@@ -119,7 +110,7 @@ export function HomeView({ today, onOpenCycle, onOpenSettings }: HomeViewProps) 
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-4xl px-4 py-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8">
         {workCycles.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center sm:py-16">
             <h1 className="text-lg font-semibold text-slate-900 sm:text-xl">
